@@ -128,6 +128,7 @@
     }
 
     let changed = false;
+    const pendingSaves = [];
     restoringCloudProfiles = true;
     try {
       const cloudBySlot = new Map((cloudRows || []).map((row) => [Number(row.slot), row]));
@@ -152,7 +153,7 @@
               originalSetItem.call(localStorage, key, next);
               changed = true;
             }
-            if (cloud.nickname === "Anonymous") queueCloudSave(slot, restored);
+            if (cloud.nickname === "Anonymous") pendingSaves.push({ slot, profile: restored });
           }
         } else if (local?.token && local?.carColors) {
           if (!local.nickname || local.nickname === "Anonymous") {
@@ -160,13 +161,14 @@
             originalSetItem.call(localStorage, key, JSON.stringify(local));
             changed = true;
           }
-          queueCloudSave(slot, local);
+          pendingSaves.push({ slot, profile: local });
         }
       }
     } finally {
       restoringCloudProfiles = false;
     }
 
+    for (const item of pendingSaves) queueCloudSave(item.slot, item.profile);
     await cloudWriteQueue;
     if (changed && reloadIfChanged) {
       const flag = "polytrack_cloud_bootstrap_" + user.id;
