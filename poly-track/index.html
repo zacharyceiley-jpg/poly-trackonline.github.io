@@ -22,6 +22,9 @@
 #deluxeAuthMessage{min-height:20px;margin:13px 0 0;color:#ffb4b4;font-size:12px}
 #deluxeAuthMessage[data-state="success"]{color:#79e5a7}
 #deluxeAuthEmailLabel{overflow-wrap:anywhere}
+
+#deluxeProfileSignIn{display:block;margin:10px auto 0;padding:9px 16px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(30,36,50,.92);color:#fff;font:600 13px system-ui;cursor:pointer}
+#deluxeProfileSignIn:hover{background:rgba(70,80,110,.96)}
 @media(max-width:600px){#deluxeAccountButton{top:9px;right:9px;padding:8px 11px;font-size:12px;max-width:45vw}#deluxeAuthCard{padding:23px}}
 </style>
 <script>window.SUD_CONFIG={supabaseUrl:"https://hhszfqpojhmwbmuhdmis.supabase.co",supabasePublishableKey:"sb_publishable_QDwOQQnHcUlQTiz6K-wNmQ_fa2tXl2y"};</script>
@@ -47,4 +50,26 @@
     </div>
     <div id="deluxeAuthMessage" role="status" aria-live="polite"></div>
   </section>
-</div><canvas id="screen"></canvas><div id="ui"></div><div id="transition-layer"></div></body></html>
+</div>
+<script>
+(() => {
+  const addDeluxeProfileButton = () => {
+    document.querySelectorAll(".profile-selection").forEach((panel) => {
+      if (panel.querySelector("#deluxeProfileSignIn")) return;
+      const target = panel.querySelector(".bottom-bar") || panel;
+      const button = document.createElement("button");
+      button.id = "deluxeProfileSignIn";
+      button.type = "button";
+      button.textContent = "Sign in with Deluxe";
+      button.addEventListener("click", () => {
+        document.getElementById("deluxeAccountButton")?.click();
+      });
+      target.appendChild(button);
+    });
+  };
+  const observer = new MutationObserver(addDeluxeProfileButton);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  addDeluxeProfileButton();
+})();
+</script>
+<canvas id="screen"></canvas><div id="ui"></div><div id="transition-layer"></div></body></html>
