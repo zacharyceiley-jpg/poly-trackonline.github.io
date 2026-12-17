@@ -3,4 +3,48 @@
 
 	<meta name="robots" content="noindex,nofollow" />
 
-	<meta charset="utf-8"><link rel="preload" href="forced_square.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preload" href="images/logo.svg" as="image" type="image/svg+xml"/><link rel="preload" href="images/discord.svg" as="image" type="image/svg+xml"/><link rel="manifest" href="manifest.json"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><script defer="defer" src="error_screen.bundle.js"></script><script defer="defer" src="main.bundle.js"></script></head><body><canvas id="screen"></canvas><div id="ui"></div><div id="transition-layer"></div></body></html>
+	<meta charset="utf-8"><link rel="preload" href="forced_square.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preload" href="images/logo.svg" as="image" type="image/svg+xml"/><link rel="preload" href="images/discord.svg" as="image" type="image/svg+xml"/><link rel="manifest" href="manifest.json"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><script defer="defer" src="error_screen.bundle.js"></script><script defer="defer" src="main.bundle.js"></script>
+<style>
+#deluxeAccountButton{position:fixed;top:14px;right:16px;z-index:10020;padding:10px 16px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(20,24,34,.92);color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 5px 22px rgba(0,0,0,.28);backdrop-filter:blur(14px);cursor:pointer;max-width:min(42vw,240px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#deluxeAccountButton:hover{background:rgba(48,54,72,.96);border-color:rgba(255,255,255,.48)}
+#deluxeAccountButton.is-signed-in{border-color:rgba(92,220,150,.65)}
+#deluxeAuthModal[hidden],#deluxeAuthSignedIn[hidden],#deluxeAuthForm[hidden]{display:none!important}
+#deluxeAuthModal{position:fixed;inset:0;z-index:10030;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(9px);font-family:system-ui,-apple-system,sans-serif;color:#f5f6fa}
+#deluxeAuthCard{position:relative;width:min(410px,100%);padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#151923;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+#deluxeAuthCard h2{margin:0 34px 8px 0;font-size:24px}
+#deluxeAuthCard p{color:#aab2c2;font-size:13px;line-height:1.5}
+#deluxeAuthClose{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#b8c0cf;font-size:26px;cursor:pointer}
+#deluxeAuthForm label{display:block;margin:14px 0 6px;color:#c5ccda;font-size:12px}
+#deluxeAuthForm input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #343c4d;border-radius:9px;background:#0c1018;color:#fff;font:14px system-ui}
+#deluxeAuthSubmit,#deluxeAuthSignOut{width:100%;margin-top:18px;padding:12px;border:1px solid #7865ee;border-radius:9px;background:#6955e8;color:#fff;font-weight:700;cursor:pointer}
+#deluxeAuthSubmit:disabled,#deluxeAuthSignOut:disabled{opacity:.6;cursor:wait}
+#deluxeAuthSignOut{border-color:#424b5d;background:#252c3a}
+#deluxeAuthMessage{min-height:20px;margin:13px 0 0;color:#ffb4b4;font-size:12px}
+#deluxeAuthMessage[data-state="success"]{color:#79e5a7}
+#deluxeAuthEmailLabel{overflow-wrap:anywhere}
+@media(max-width:600px){#deluxeAccountButton{top:9px;right:9px;padding:8px 11px;font-size:12px;max-width:45vw}#deluxeAuthCard{padding:23px}}
+</style>
+<script>window.SUD_CONFIG={supabaseUrl:"https://hhszfqpojhmwbmuhdmis.supabase.co",supabasePublishableKey:"sb_publishable_QDwOQQnHcUlQTiz6K-wNmQ_fa2tXl2y"};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="deluxe-auth.js"></script>
+</head><body><button id="deluxeAccountButton" type="button">Sign in with Deluxe</button>
+<div id="deluxeAuthModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deluxeAuthTitle">
+  <section id="deluxeAuthCard">
+    <button id="deluxeAuthClose" type="button" aria-label="Close">×</button>
+    <h2 id="deluxeAuthTitle">Sign in with Deluxe</h2>
+    <p>Use the same email and password you use for Secret Unblocked Deluxe. Your account session will stay signed in on this device.</p>
+    <form id="deluxeAuthForm">
+      <label for="deluxeAuthEmail">Deluxe email</label>
+      <input id="deluxeAuthEmail" type="email" autocomplete="username" required>
+      <label for="deluxeAuthPassword">Password</label>
+      <input id="deluxeAuthPassword" type="password" autocomplete="current-password" required>
+      <button id="deluxeAuthSubmit" type="submit">Sign in</button>
+    </form>
+    <div id="deluxeAuthSignedIn" hidden>
+      <p>Signed in as <strong id="deluxeAuthUsername"></strong></p>
+      <p id="deluxeAuthEmailLabel"></p>
+      <button id="deluxeAuthSignOut" type="button">Sign out</button>
+    </div>
+    <div id="deluxeAuthMessage" role="status" aria-live="polite"></div>
+  </section>
+</div><canvas id="screen"></canvas><div id="ui"></div><div id="transition-layer"></div></body></html>
